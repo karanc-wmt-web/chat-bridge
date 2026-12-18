@@ -2,7 +2,7 @@
   "name": "chat-bridge",
   "displayName": "Chat Bridge",
   "version": "0.1.0",
-  "description": "Move chats between Claude Code and Codex, even when one of them has hit its limit. Plus: Codex reviews a plan.",
+  "description": "Move chats between Claude Code and Codex, even when one of them has run out of usage. Plus: Codex reviews a plan.",
   "author": {
     "name": "WebMobTech"
   },

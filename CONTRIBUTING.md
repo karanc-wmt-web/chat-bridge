@@ -47,7 +47,7 @@ When you fix a bug, add a check for it to `tests/round_trip.py`. Then undo your 
 ## Rules for the code
 
 - `hooks/on_prompt.py` runs before every message in both apps. It must stay fast, and it must never call an AI:
-  that is what lets the plugin work at a usage limit.
+  that is what lets the plugin work even when the user's usage has run out.
 - `lib/chat_bridge.py` does the moving. `commands/` is only for Claude Code, `codex-skills/` only for Codex.
 - Use only the Python standard library, Python 3.9 or newer.
 - Nothing may be written into the plugin folder while it runs, not even `__pycache__`: Codex trusts the exact files and would

@@ -1,6 +1,6 @@
 ---
 name: to-claude
-description: Send this chat to Claude Code. Needs no AI, so it works at a usage limit.
+description: Send this chat to Claude Code. Needs no AI, so it works even when your usage has run out.
 ---
 
 The chat-bridge hook answers `to-claude` before you, the AI, see it. If you are reading this, the hook did not run.
