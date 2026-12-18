@@ -1,0 +1,20 @@
+{
+  "name": "chat-bridge",
+  "version": "0.1.0",
+  "description": "Move chats between Claude Code and Codex, even when one of them has hit its limit.",
+  "author": {
+    "name": "WebMobTech"
+  },
+  "skills": "./codex-skills/",
+  "hooks": "./hooks/hooks.json",
+  "interface": {
+    "displayName": "Chat Bridge",
+    "shortDescription": "Move a chat between Codex and Claude Code",
+    "longDescription": "Send to-claude to move this chat to Claude Code. Send from-claude to bring the newest work from Claude Code here. Both need no AI call, so a usage limit does not stop them.",
+    "developerName": "WebMobTech",
+    "category": "Developer Tools",
+    "brandColor": "#3657C8",
+    "composerIcon": "./assets/icon.svg",
+    "logo": "./assets/logo.svg"
+  }
+}

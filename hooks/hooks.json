@@ -1,0 +1,16 @@
+{
+  "description": "chat-bridge: moves chats between Claude Code and Codex before any AI call",
+  "hooks": {
+    "UserPromptSubmit": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "python3 -I \"${CLAUDE_PLUGIN_ROOT}/hooks/on_prompt.py\"",
+            "timeout": 600
+          }
+        ]
+      }
+    ]
+  }
+}
