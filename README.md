@@ -42,9 +42,10 @@ codex plugin marketplace add karanc-wmt-web/chat-bridge
 codex plugin add chat-bridge@chat-bridge
 ```
 
-You see a line that starts with ``Added marketplace `chat-bridge` ``, and then:
+You see, among a few other lines:
 
 ```
+Added marketplace `chat-bridge` from https://github.com/karanc-wmt-web/chat-bridge.git.
 Added plugin `chat-bridge` from marketplace `chat-bridge`.
 ```
 
