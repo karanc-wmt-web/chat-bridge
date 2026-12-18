@@ -70,7 +70,7 @@
     <div class="lanehead claude"><span class="dot" style="background:var(--claude)"></span>Claude Code</div><div></div>
     <div class="lanehead codex"><span class="dot" style="background:var(--codex)"></span>Codex</div>
 
-    <div class="box"><span class="n">1</span>Working in the chat <b>Fix the login bug</b>. The usage limit is reached. Send <code>/chat-bridge:to-codex</code></div>
+    <div class="box"><span class="n">1</span>Working in the chat <b>Fix the login bug</b>. Claude's usage runs out. Send <code>/chat-bridge:to-codex</code></div>
     <div class="arrow"><div class="ln">⟶</div>the chat moves</div>
     <div class="box">A Codex chat <b>Fix the login bug</b> appears, with the Claude messages in it</div>
 
@@ -79,29 +79,29 @@
 
     <div class="box">The Codex work is added to the <b>same</b> chat <b>Fix the login bug</b></div>
     <div class="arrow"><div class="ln">⟵</div>back to the same chat</div>
-    <div class="box"><span class="n">3</span>When you are done, or Codex hits its limit, send <code>to-claude</code></div>
+    <div class="box"><span class="n">3</span>When you are done, or Codex's usage runs out, send <code>to-claude</code></div>
 
-    <div class="box"><span class="n">4</span>Go on in Claude. Next time, send <code>/chat-bridge:to-codex</code> again</div>
+    <div class="box"><span class="n">4</span>Go on in Claude. When its usage runs out again, send <code>/chat-bridge:to-codex</code></div>
     <div class="arrow"><div class="ln">⟶</div>only the new part</div>
     <div class="box">Only the new work goes into the <b>same</b> Codex chat. Send <code>from-claude</code> there</div>
   </div>
   <div class="chips">
-    <div class="chip"><b>No AI call</b> for the move: it works at a usage limit</div>
+    <div class="chip"><b>No AI needed</b>: works when your usage has run out</div>
     <div class="chip"><b>Same chat</b> and the same name on both sides</div>
     <div class="chip"><b>Nothing copied twice</b></div>
   </div>
 </section>
 
-<!-- 1: Claude hits the limit -->
+<!-- 1: Claude's usage runs out -->
 <section class="scene" id="step1">
-  <div class="top"><div class="step">1</div><div class="ttl">In Claude Code: the limit is reached, so send <code>/chat-bridge:to-codex</code></div><div class="tag">Illustration</div></div>
+  <div class="top"><div class="step">1</div><div class="ttl">In Claude Code: your usage has run out, so send <code>/chat-bridge:to-codex</code></div><div class="tag">Illustration</div></div>
   <div class="panel claude">
     <div class="bar"><span class="app"><span class="dot"></span>CLAUDE CODE</span><span class="sep">/</span><span class="chat">Fix the login bug</span></div>
     <div class="msgs">
       <div class="u">Fix the login bug</div>
       <div class="a">Found it: users were logged out after 5 minutes because <code>auth.ts</code> reads the session time in seconds but saves it in minutes. Fixed, a session now lasts 60 minutes.</div>
       <div class="u">Now add a test for the session time</div>
-      <div class="limit">Usage limit reached</div>
+      <div class="limit">Usage limit reached: your usage is used up for now</div>
       <div class="u"><code>/chat-bridge:to-codex</code></div>
       <div>
         <div class="row"><div class="hookline">UserPromptSubmit operation blocked by hook:</div><span class="pill">normal: the plugin answered, no AI was used</span></div>
@@ -189,7 +189,7 @@ Moved 3 items (messages and commands) into the Claude chat "Fix the login bug".
     <div class="panel claude">
       <div class="bar"><span class="app"><span class="dot"></span>CLAUDE CODE</span><span class="sep">/</span><span class="chat">Fix the login bug</span></div>
       <div class="msgs">
-        <div class="limit">Usage limit reached</div>
+        <div class="limit">Usage limit reached: your usage is used up for now</div>
         <div class="u"><code>/chat-bridge:to-codex</code></div>
         <div>
           <div class="hookline">UserPromptSubmit operation blocked by hook:</div>

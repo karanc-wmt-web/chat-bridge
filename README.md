@@ -2,11 +2,12 @@
 
 # Chat Bridge
 
-Move a chat between **Claude Code** and **Codex** and keep working, even when one of them has hit its usage limit.
+Move a chat between **Claude Code** and **Codex** and keep working, even when one of them has run out of usage.
 
 - Both directions, into a new chat or back into the same one, as often as you like.
 - Each time, only the new part moves. Nothing is copied twice.
-- The move runs on your computer before any AI is asked, so a usage limit does not stop it.
+- It works even when Claude Code or Codex says "usage limit reached", meaning your plan's usage is used up for now:
+  the move runs on your computer and needs no AI.
 
 <img src="docs/images/overview.png" width="820" alt="Overview: a Claude Code chat and a Codex chat with the same name, Fix the login bug. 1 to-codex moves the chat, 2 from-claude in Codex, 3 to-claude brings the work back into the same Claude chat, 4 next time only the new part moves">
 
@@ -70,14 +71,14 @@ In Codex, `to-claude --list` shows your Claude chats the same way. If Codex answ
 - Above it the app shows a line that looks like an error. It is normal: `UserPromptSubmit operation blocked by hook:` in
   Claude Code, `Hook blocked this message` in Codex in VS Code, `Blocked by hook` in the Codex terminal.
 
-## Step by step: Claude hits its limit, you go on in Codex, and come back
+## Step by step: Claude's usage runs out, you go on in Codex, and come back
 
 The chat is called "Fix the login bug". The pictures are illustrations: every Chat Bridge answer in them is copied from a
 real run, and the chat messages around them are examples.
 
-**1. Claude hits its limit. In Claude Code, send `/chat-bridge:to-codex`.**
+**1. Claude's usage runs out. In Claude Code, send `/chat-bridge:to-codex`.**
 
-<img src="docs/images/step1.png" width="820" alt="Claude Code chat Fix the login bug: usage limit reached, the user sends /chat-bridge:to-codex, and Chat Bridge answers that the chat moved into a new Codex chat with the same name">
+<img src="docs/images/step1.png" width="820" alt="Claude Code chat Fix the login bug: the usage is used up, the user sends /chat-bridge:to-codex, and Chat Bridge answers that the chat moved into a new Codex chat with the same name">
 
 <details><summary>The whole answer as text</summary>
 
@@ -106,7 +107,7 @@ the notes from Claude and says where the work stands. This is a normal message t
 
 <img src="docs/images/step2.png" width="820" alt="Codex chat Fix the login bug with the Claude messages already in it; the user sends from-claude and Codex says where the work stands">
 
-**3. Work in Codex. When you are done, or Codex hits its limit, send `to-claude`.**
+**3. Work in Codex. When you are done, or Codex's usage runs out, send `to-claude`.**
 
 <img src="docs/images/step3.png" width="820" alt="Codex chat: after adding a test, the user sends to-claude and Chat Bridge answers that 3 items moved into the Claude chat Fix the login bug">
 
@@ -133,7 +134,7 @@ Details
 Was that Claude chat still open? Then step 3 answers `Not moved yet: the Claude chat "Fix the login bug" is open right now`,
 because an open chat does not see new text. Send `/chat-bridge:from-codex` in that open chat instead.
 
-**5. Next time, send `/chat-bridge:to-codex` again.** Only the new work goes, into the same Codex chat. Send `from-claude` there.
+**5. Next time Claude's usage runs out, send `/chat-bridge:to-codex` again.** Only the new work goes, into the same Codex chat. Send `from-claude` there.
 
 <img src="docs/images/step5.png" width="820" alt="Claude Code sends /chat-bridge:to-codex again and Chat Bridge moves only the new work (2 messages) into the same Codex chat; in Codex, from-claude brings only the new part">
 

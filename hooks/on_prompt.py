@@ -1,5 +1,5 @@
 """Runs before every message, in both apps. It acts only when the whole message is one of this plugin's commands, and then
-does the work itself: no AI call, so a usage limit cannot stop it.
+does the work itself: no AI call, so it works even when the usage has run out.
 
 to-codex, to-claude      moves this chat, stops the message and shows the result
 from-codex, from-claude  writes what is new to a file, lets the message through and adds one line that names the file
@@ -19,7 +19,7 @@ import chat_bridge as cb
 CODEX = 'turn_id' in data  # only Codex sends this field
 SLASH = '' if CODEX else '/chat-bridge:'
 USAGE = {  # full commands only: what you see here is exactly what you type
-    'to-codex': '''to-codex sends this chat to Codex. It needs no AI, so it works at a usage limit.
+    'to-codex': '''to-codex sends this chat to Codex. It needs no AI, so it works even when your usage has run out.
 
   /chat-bridge:to-codex                        to its Codex chat, or to a new one
   /chat-bridge:to-codex --new                  to a separate new Codex chat
@@ -32,7 +32,7 @@ USAGE = {  # full commands only: what you see here is exactly what you type
   /chat-bridge:from-codex WORDS    from the Codex chat with WORDS in its title, or with that id
   /chat-bridge:from-codex --last   from the newest Codex chat
   /chat-bridge:from-codex --list   show the Codex chats''',
-    'to-claude': '''to-claude sends this chat to Claude Code. It needs no AI, so it works at a usage limit.
+    'to-claude': '''to-claude sends this chat to Claude Code. It needs no AI, so it works even when your usage has run out.
 
   to-claude                        to its Claude chat, or to a new one
   to-claude --new                  to a separate new Claude chat

@@ -1,5 +1,5 @@
 ---
-description: Move this chat to Codex (works at a usage limit)
+description: Move this chat to Codex (works even when your usage has run out)
 argument-hint: '[--new | --into "WORDS" | --list]'
 disable-model-invocation: true
 ---
