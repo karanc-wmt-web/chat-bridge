@@ -1,0 +1,222 @@
+<!doctype html>
+<!-- Pictures for the README. Every "Chat Bridge" answer here is copied from a real run (lab story in a throwaway home).
+     The chat messages around them are examples. Render: python3 docs/images/src/render.py -->
+<html><head><meta charset="utf-8"><title>Chat Bridge scenes</title>
+<style>
+  :root {
+    --bg: #0e1117; --panel: #161a22; --line: #2a303c; --text: #e6e8ee; --muted: #9aa3b2; --dim: #8b94a5;
+    --user: #252c3a; --claude: #d9825b; --codex: #4fb3a0; --hook: #f0b45a; --note: #ffd866; --ok: #7fd18b;
+  }
+  * { box-sizing: border-box; }
+  html, body { margin: 0; background: #ff00ff; }
+  body { font: 15px/1.5 "Noto Sans", "Segoe UI", sans-serif; color: var(--text); }
+  .scene { display: none; width: 980px; background: var(--bg); border: 1px solid var(--line); padding: 26px 28px 22px; }
+  .scene.on { display: block; }
+  .top { display: flex; align-items: center; gap: 12px; margin-bottom: 16px; }
+  .step { width: 30px; height: 30px; border-radius: 50%; display: grid; place-items: center; font-weight: 700; color: #0e1117; background: var(--note); flex: none; }
+  .ttl { font-size: 19px; font-weight: 600; }
+  .ttl code { font-size: 17px; }
+  .tag { margin-left: auto; font-size: 12px; color: var(--dim); border: 1px solid var(--line); border-radius: 999px; padding: 2px 10px; flex: none; }
+  code, pre { font-family: "Noto Sans Mono", "DejaVu Sans Mono", monospace; }
+  code { background: #232a37; border-radius: 5px; padding: 1px 6px; color: #f2f4f8; }
+
+  .panel { background: var(--panel); border: 1px solid var(--line); border-radius: 12px; overflow: hidden; }
+  .bar { display: flex; align-items: center; gap: 10px; padding: 11px 16px; border-bottom: 1px solid var(--line); background: #1b2029; }
+  .app { font-size: 13px; font-weight: 700; letter-spacing: .02em; display: flex; align-items: center; gap: 7px; }
+  .dot { width: 10px; height: 10px; border-radius: 50%; }
+  .claude .dot { background: var(--claude); } .codex .dot { background: var(--codex); }
+  .claude .app { color: var(--claude); } .codex .app { color: var(--codex); }
+  .chat { font-weight: 600; color: var(--text); }
+  .sep { color: var(--dim); }
+  .msgs { padding: 16px 18px 18px; display: flex; flex-direction: column; gap: 12px; }
+  .u { align-self: flex-end; max-width: 78%; background: var(--user); border-radius: 12px 12px 4px 12px; padding: 8px 13px; }
+  .a { max-width: 92%; color: #d9dde6; }
+  .early { opacity: .55; }
+  .limit { align-self: center; color: #ffb4a6; background: #3a2124; border: 1px solid #5a2f33; border-radius: 8px; padding: 6px 14px; font-size: 14px; }
+  .hookline { font-size: 13px; color: var(--hook); margin-bottom: 4px; font-family: "Noto Sans Mono", monospace; }
+  .answer { border: 1px solid #6b5530; background: #17150f; border-radius: 8px; padding: 12px 14px; }
+  .answer pre { margin: 0; white-space: pre-wrap; font-size: 13.2px; line-height: 1.55; color: #dfe3ea; }
+  .answer b { color: #fff; }
+  .answer .next { color: var(--ok); }
+  .answer .faint { color: var(--dim); }
+  .moved { border: 1px solid #2f5a52; background: #14211f; border-radius: 10px; padding: 8px 13px; }
+  .pill { display: inline-block; font-size: 12.5px; font-weight: 600; color: #1a1400; background: var(--note); border-radius: 999px; padding: 1px 10px; margin-left: 8px; vertical-align: 1px; white-space: nowrap; }
+  .pill.l { margin: 0 0 0 0; }
+  .row { display: flex; align-items: center; gap: 10px; }
+  .foot { margin-top: 14px; font-size: 13px; color: var(--muted); }
+
+  /* overview */
+  .lanes { display: grid; grid-template-columns: 1fr 150px 1fr; gap: 12px 0; align-items: stretch; }
+  .lanehead { display: flex; align-items: center; gap: 8px; font-weight: 700; padding: 0 4px 4px; }
+  .lanehead.claude { color: var(--claude); } .lanehead.codex { color: var(--codex); }
+  .box { background: var(--panel); border: 1px solid var(--line); border-radius: 10px; padding: 12px 14px; font-size: 14.5px; }
+  .box .n { display: inline-grid; place-items: center; width: 22px; height: 22px; border-radius: 50%; background: var(--note); color: #1a1400; font-weight: 700; font-size: 12.5px; margin-right: 6px; }
+  .box.empty { background: transparent; border: 1px dashed #232936; }
+  .arrow { display: flex; flex-direction: column; justify-content: center; align-items: center; color: var(--muted); font-size: 12.5px; text-align: center; }
+  .arrow .ln { font-size: 26px; line-height: 1; color: var(--note); }
+  .chips { display: flex; gap: 10px; margin-top: 18px; flex-wrap: wrap; }
+  .chip { border: 1px solid var(--line); border-radius: 999px; padding: 5px 14px; font-size: 13.5px; color: var(--text); background: #151a23; }
+  .chip b { color: var(--note); }
+  .two { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+  .box code { white-space: nowrap; }
+  .box.empty { visibility: hidden; }
+</style></head>
+<body>
+
+<!-- 0: the whole round trip -->
+<section class="scene" id="overview">
+  <div class="top"><div class="ttl">Chat Bridge: one chat, two apps, the same name on both sides</div><div class="tag">Illustration</div></div>
+  <div class="lanes">
+    <div class="lanehead claude"><span class="dot" style="background:var(--claude)"></span>Claude Code</div><div></div>
+    <div class="lanehead codex"><span class="dot" style="background:var(--codex)"></span>Codex</div>
+
+    <div class="box"><span class="n">1</span>Working in the chat <b>Fix the login bug</b>. The usage limit is reached. Send <code>/chat-bridge:to-codex</code></div>
+    <div class="arrow"><div class="ln">⟶</div>the chat moves</div>
+    <div class="box">A Codex chat <b>Fix the login bug</b> appears, with the Claude messages in it</div>
+
+    <div class="box empty"></div><div></div>
+    <div class="box"><span class="n">2</span>Open it and send <code>from-claude</code>. Codex reads the notes and goes on with the work</div>
+
+    <div class="box">The Codex work is added to the <b>same</b> chat <b>Fix the login bug</b></div>
+    <div class="arrow"><div class="ln">⟵</div>back to the same chat</div>
+    <div class="box"><span class="n">3</span>When you are done, or Codex hits its limit, send <code>to-claude</code></div>
+
+    <div class="box"><span class="n">4</span>Go on in Claude. Next time, send <code>/chat-bridge:to-codex</code> again</div>
+    <div class="arrow"><div class="ln">⟶</div>only the new part</div>
+    <div class="box">Only the new work goes into the <b>same</b> Codex chat. Send <code>from-claude</code> there</div>
+  </div>
+  <div class="chips">
+    <div class="chip"><b>No AI call</b> for the move: it works at a usage limit</div>
+    <div class="chip"><b>Same chat</b> and the same name on both sides</div>
+    <div class="chip"><b>Nothing copied twice</b></div>
+  </div>
+</section>
+
+<!-- 1: Claude hits the limit -->
+<section class="scene" id="step1">
+  <div class="top"><div class="step">1</div><div class="ttl">In Claude Code: the limit is reached, so send <code>/chat-bridge:to-codex</code></div><div class="tag">Illustration</div></div>
+  <div class="panel claude">
+    <div class="bar"><span class="app"><span class="dot"></span>CLAUDE CODE</span><span class="sep">/</span><span class="chat">Fix the login bug</span></div>
+    <div class="msgs">
+      <div class="u">Fix the login bug</div>
+      <div class="a">Found it: users were logged out after 5 minutes because <code>auth.ts</code> reads the session time in seconds but saves it in minutes. Fixed, a session now lasts 60 minutes.</div>
+      <div class="u">Now add a test for the session time</div>
+      <div class="limit">Usage limit reached</div>
+      <div class="u"><code>/chat-bridge:to-codex</code></div>
+      <div>
+        <div class="row"><div class="hookline">UserPromptSubmit operation blocked by hook:</div><span class="pill">normal: the plugin answered, no AI was used</span></div>
+        <div class="answer"><pre><b>Chat Bridge</b>
+
+Moved this chat into a new Codex chat: "Fix the login bug".
+
+<span class="next">Next: open that chat in Codex and send
+  from-claude</span>
+
+<span class="faint">Details
+  Chat id:   01a2880e-4c43-7fa2-a6cb-c7c9ccf59b18
+  Hand-off:  ~/.claude/codex-handoffs/bbbbbbbb-2222-4333-8444-555555555555.md
+  …</span></pre></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 2: Codex picks it up -->
+<section class="scene" id="step2">
+  <div class="top"><div class="step">2</div><div class="ttl">In Codex: open the chat with the same name and send <code>from-claude</code></div><div class="tag">Illustration</div></div>
+  <div class="panel codex">
+    <div class="bar"><span class="app"><span class="dot"></span>CODEX</span><span class="sep">/</span><span class="chat">Fix the login bug</span><span class="pill">the same name as in Claude Code</span></div>
+    <div class="msgs">
+      <div class="row" style="justify-content:flex-end"><span class="pill">the Claude messages are already here</span></div>
+      <div class="u early">Fix the login bug</div>
+      <div class="a early">Found it: users were logged out after 5 minutes because <code>auth.ts</code> reads the session time in seconds but saves it in minutes. Fixed, a session now lasts 60 minutes.</div>
+      <div class="u early">Now add a test for the session time</div>
+      <div class="u"><code>from-claude</code></div>
+      <div class="a">Where the work stands: the logout bug is fixed in <code>auth.ts</code>, and a session now lasts 60 minutes. Next step: a test for the session time. Shall I write it?<span class="pill">Codex read the notes from Claude</span></div>
+    </div>
+  </div>
+</section>
+
+<!-- 3: back to Claude -->
+<section class="scene" id="step3">
+  <div class="top"><div class="step">3</div><div class="ttl">Work in Codex, then send <code>to-claude</code> to go back</div><div class="tag">Illustration</div></div>
+  <div class="panel codex">
+    <div class="bar"><span class="app"><span class="dot"></span>CODEX</span><span class="sep">/</span><span class="chat">Fix the login bug</span></div>
+    <div class="msgs">
+      <div class="u">Add a test for the session time</div>
+      <div class="a">Added <code>tests/session.test.ts</code>. It checks that a session lasts 60 minutes. All tests pass.</div>
+      <div class="u"><code>to-claude</code></div>
+      <div>
+        <div class="row"><div class="hookline">Hook blocked this message</div><span class="pill">normal: the plugin answered, no AI was used</span></div>
+        <div class="answer"><pre><b>Chat Bridge</b>
+
+Moved 3 items (messages and commands) into the Claude chat "Fix the login bug".
+
+<span class="next">Next: in VS Code, open the Claude chat history and pick "Fix the login bug".</span>
+
+<span class="faint">Details
+  Hand-off:  ~/.claude/codex-handoffs/from-codex-01a2880e-4c43-7fa2-a6cb-c7c9ccf59b18-bbbbbbbb.md
+  Terminal:  cd "/home/you/shop" &amp;&amp; claude --resume bbbbbbbb-2222-4333-8444-555555555555</span></pre></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 4: the same Claude chat -->
+<section class="scene" id="step4">
+  <div class="top"><div class="step">4</div><div class="ttl">In Claude Code: the same chat now has the Codex work at the end</div><div class="tag">Illustration</div></div>
+  <div class="panel claude">
+    <div class="bar"><span class="app"><span class="dot"></span>CLAUDE CODE</span><span class="sep">/</span><span class="chat">Fix the login bug</span><span class="pill">the same chat as before</span></div>
+    <div class="msgs">
+      <div class="u early">Fix the login bug</div>
+      <div class="a early">Found it: users were logged out after 5 minutes because <code>auth.ts</code> reads the session time … Fixed, a session now lasts 60 minutes.</div>
+      <div class="row" style="justify-content:flex-end"><span class="pill">added by Chat Bridge</span></div>
+      <div class="u moved">[Moved from Codex] The messages below were copied from a Codex chat, "Fix the login bug". The replies in them were written by Codex, not by Claude. Full text: ~/.claude/codex-handoffs/from-codex-01a2880e-…-bbbbbbbb.md.</div>
+      <div class="a moved">[Start of the Codex part]<br><br>Where the work stands: the logout bug is fixed in <code>auth.ts</code>, and a session now lasts 60 minutes. Next step: a test for the session time. Shall I write it?</div>
+      <div class="u moved">Add a test for the session time</div>
+      <div class="a moved">Added <code>tests/session.test.ts</code>. It checks that a session lasts 60 minutes. All tests pass.</div>
+      <div class="row" style="justify-content:flex-end"><span class="pill">you go on in Claude, with the whole story</span></div>
+      <div class="u">Show a warning 1 minute before the session ends</div>
+      <div class="a">Added a warning banner in <code>SessionTimer.tsx</code>. It appears 1 minute before the session ends.</div>
+    </div>
+  </div>
+</section>
+
+<!-- 5: the next time, only the new part -->
+<section class="scene" id="step5">
+  <div class="top"><div class="step">5</div><div class="ttl">Next time: only the new work moves, into the same Codex chat</div><div class="tag">Illustration</div></div>
+  <div class="two">
+    <div class="panel claude">
+      <div class="bar"><span class="app"><span class="dot"></span>CLAUDE CODE</span><span class="sep">/</span><span class="chat">Fix the login bug</span></div>
+      <div class="msgs">
+        <div class="limit">Usage limit reached</div>
+        <div class="u"><code>/chat-bridge:to-codex</code></div>
+        <div>
+          <div class="hookline">UserPromptSubmit operation blocked by hook:</div>
+          <div class="answer"><pre><b>Chat Bridge</b>
+
+Moved the new work (2 messages, 0 commands) into the Codex chat "Fix the login bug".
+
+<span class="next">Next: open that chat in Codex and send
+  from-claude</span></pre></div>
+        </div>
+      </div>
+    </div>
+    <div class="panel codex">
+      <div class="bar"><span class="app"><span class="dot"></span>CODEX</span><span class="sep">/</span><span class="chat">Fix the login bug</span></div>
+      <div class="msgs">
+        <div class="u early">Add a test for the session time</div>
+        <div class="a early">Added <code>tests/session.test.ts</code>. … All tests pass.</div>
+        <div class="u"><code>from-claude</code></div>
+        <div class="a">New from Claude: a warning banner in <code>SessionTimer.tsx</code> that appears 1 minute before the session ends. What should I do next?</div>
+        <div><span class="pill l">only the new part came over</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<script>
+  const id = location.hash.slice(1) || 'overview';
+  document.getElementById(id).classList.add('on');
+</script>
+</body></html>
